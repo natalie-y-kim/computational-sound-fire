@@ -8,15 +8,31 @@
 </head>
 <body>
   <main>
-    <h1>Lab 3 - Fire Synthesis</h1>
-    <p>WebAudio procedural fire sound experiment.</p>
+    <section class="sound-section">
+      <h1>Part I: Babbling Brook</h1>
+      <p>WebAudio brown-noise water sound experiment.</p>
 
-    <div class="buttons">
-      <button id="startBtn">Start Fire</button>
-      <button id="stopBtn">Stop Fire</button>
-    </div>
+      <div class="buttons">
+        <button id="brookStartBtn">Start Brook</button>
+        <button id="brookStopBtn" disabled>Stop Brook</button>
+      </div>
 
-    <p id="status">Status: not started</p>
+      <p id="brookStatus">Status: not started</p>
+    </section>
+
+    <section class="sound-section">
+      <h1>Part II: Fire Synthesis</h1>
+      <p>WebAudio procedural fire sound experiment.</p>
+
+      <div class="buttons">
+        <button id="fireStartBtn">Start Fire</button>
+        <button id="fireStopBtn" disabled>Stop Fire</button>
+      </div>
+
+      <p id="fireStatus">Status: not started</p>
+    </section>
+
+ 
   </main>
 
   <script src="main.js"></script>
