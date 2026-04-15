@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lab 3 - Farnell Fire</title>
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main>
     <section class="sound-section">
       <h1>Part I: Babbling Brook</h1>
-      <p>WebAudio brown-noise water sound experiment.</p>
 
       <div class="buttons">
         <button id="brookStartBtn">Start Brook</button>
@@ -21,8 +21,7 @@
     </section>
 
     <section class="sound-section">
-      <h1>Part II: Fire Synthesis</h1>
-      <p>WebAudio procedural fire sound experiment.</p>
+      <h1>Part II: Fire Sound Synthesis</h1>
 
       <div class="buttons">
         <button id="fireStartBtn">Start Fire</button>
@@ -32,7 +31,49 @@
       <p id="fireStatus">Status: not started</p>
     </section>
 
- 
+    <section class="blog-section">
+      <h1>Part III: Blog</h1>
+
+      <article class="blog-post">
+        <h2>What I was aiming to recreate</h2>
+        <p>
+          I wanted the fire to sound like a small campfire with a soft constant flame and occasional crackles.
+          I built the sound with three layers: a lapping sound, a hissing sound, and a crackling sound. 
+        </p>
+
+        <h2>Audio Signal Flow Graph</h2>
+        <img
+          class="blog-image"
+          src="assets/fire-synthesis-patch.png"
+          alt="Audio graph for the fire synthesis sound"
+        />
+        <h2>First Layer: Lapping sound</h2>
+        <p>
+          The lapping sound is created by generating white noise and passing it through a series of filters. 
+          The white noise is first passed through a lowpass filter to remove high frequencies, then through a bandpass filter to isolate the mid frequencies, and finally through a highpass filter to remove low frequencies. 
+          This creates a soft, constant sound that resembles the sound of a fire's flames.
+        </p>
+        <h2>Second Layer: Hissing sound</h2>
+        <p>
+          The hissing sound is created by generating white noise and passing it through a highpass filter to remove low frequencies. 
+          I kept this layer quieter than the body layer because its purpose was not to dominate the sound, but to add a thinner texture on top of the lapping sound.
+        </p>
+        <h2>Third Layer: Crackling sound</h2>
+        <p>
+          The crackling sound is created with very short bursts of noise. 
+          Each crackle uses a one-shot buffer source, a bandpass filter with randomized frequency, and a fast gain envelope, and the bursts are scheduled at random time intervals.
+          I used a lower value for Q so the bursts would be less resonant, which made them sound more like natural fire pops.
+        </p>
+        <h2>Subtractive Synthesis</h2>
+        <p>
+          The main type of synthesis I used was subtractive synthesis.
+          I started with white noise and then used filters to shape different parts of the sound into different textures. 
+          I also used randomness in the crackling layer, since the timing, duration, gain, and tone of each crackle change from event to event. 
+          These techniques fit well together because fire is more of a composite texture than a pitched musical sound.
+        </p>
+
+      </article>
+    </section>
   </main>
 
   <script src="main.js"></script>
